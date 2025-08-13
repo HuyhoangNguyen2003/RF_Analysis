@@ -1,6 +1,6 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from rest_framwork import status
+from rest_framework import status
 import pandas as pd
 
 @api_view(['POST'])
@@ -20,7 +20,7 @@ def process_uploaded_file(request):
     try:
         df = pd.read_csv(file)
         
-        data = def.to_dict(orient = 'records')
+        data = df.to_dict(orient = 'records')
         
         print("Done.")
         print(df.head())
@@ -28,6 +28,6 @@ def process_uploaded_file(request):
         return Response(data, status = status.HTTP_200_OK)
     
     except Exception as e: 
-        return Response({"error": f"Error processing file: {e}", status = status.HTTP_500_INTERNAL_SERVER_ERROR)
+        return Response({"error": f"Error processing file: {e}"}, status = status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
