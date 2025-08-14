@@ -1,23 +1,27 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import UploadComponent from './components/UploadComponent'; 
+import MapView from './components/MapView';
 import './App.css';
 
 function App() {
+  const [driveData, setDriveData] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>Drive Test Analysis</h1>
       </header>
+      <main>
+        <UploadComponent setData={setDriveData} setIsLoading={setIsLoading} />
+        
+        <div className="map-container">
+          {isLoading && <p>Loading, please wait...</p>}
+          
+          {/*Hien thi map khi co data*/}
+          {driveData && <MapView driveData={driveData} />}
+        </div>
+      </main>
     </div>
   );
 }
